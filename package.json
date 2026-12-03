@@ -1,0 +1,62 @@
+{
+  "name": "obmp-agent",
+  "version": "0.2.4",
+  "description": "Agent peer for Obsidian Multiplayer: CLI, MCP server and mount daemon",
+  "type": "module",
+  "license": "MIT",
+  "author": "Abhay Mettu",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abhaymettu/obmp-agent.git"
+  },
+  "homepage": "https://github.com/abhaymettu/obmp-agent#readme",
+  "bugs": "https://github.com/abhaymettu/obmp-agent/issues",
+  "keywords": [
+    "obsidian",
+    "mcp",
+    "agent",
+    "crdt",
+    "multiplayer"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "obmp-agent": "./bin/obmp-agent.mjs"
+  },
+  "exports": {
+    ".": "./dist/obmp-agent.mjs",
+    "./bin": "./bin/obmp-agent.mjs"
+  },
+  "files": [
+    "bin/obmp-agent.mjs",
+    "bin/guard.mjs",
+    "dist/obmp-agent.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "bundle": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "loro-crdt": "1.19.1"
+  },
+  "devDependencies": {
+    "@noble/ciphers": "2.4.0",
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0",
+    "@obsidian-mp/core": "file:upstream/packages/core",
+    "@scure/bip39": "2.4.0",
+    "@types/diff-match-patch": "1.0.36",
+    "@types/node": "^26.6.11",
+    "@types/ws": "^8.18.2",
+    "diff-match-patch": "1.0.5",
+    "esbuild": "0.28.2",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2",
+    "ws": "^8.23.1",
+    "yaml": "2.8.1"
+  }
+}

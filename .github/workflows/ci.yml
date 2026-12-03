@@ -1,0 +1,33 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 26]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          submodules: true
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+      - name: relay binary for the end to end test (upstream/relay/target/release/obre1-relay)
+        run: cargo build --release --manifest-path upstream/relay/Cargo.toml
+      - name: unit pins and agent kill suite
+        run: npm test
+      - name: committed dist/obmp-agent.mjs is the build of this tree
+        run: |
+          npm run bundle
+          git diff --exit-code -- dist/obmp-agent.mjs
