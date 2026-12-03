@@ -19,7 +19,7 @@
     "multiplayer"
   ],
   "engines": {
-    "node": ">=22"
+    "node": "^24.22.0 || >=26.11.1"
   },
   "bin": {
     "obmp-agent": "./bin/obmp-agent.mjs"

@@ -9,7 +9,7 @@ npm install -g github:abhaymettu/obmp-agent
 obmp-agent help
 ```
 
-Node 22 or newer. One runtime dependency, `loro-crdt`, which ships prebuilt WebAssembly. No native build step.
+Node 24.22 or newer on the 24 line, or 26.11 or newer. Earlier releases, Node 22 included, stop reporting a file to recursive `fs.watch` once it is replaced by a rename, so a person's edits after an agent's write go unseen. One runtime dependency, `loro-crdt`, which ships prebuilt WebAssembly. No native build step.
 
 ## Connect a client
 
@@ -69,7 +69,7 @@ docker build -t obmp-agent .
 docker run --rm -i -v "$HOME/.obmp/agents/claude.key":/run/secrets/obmp_key:ro obmp-agent mcp
 ```
 
-The image runs as a non-root user on `node:22-alpine`. The key arrives by file mount only.
+The image runs as a non-root user on `node:24-alpine`. The key arrives by file mount only.
 
 ## License
 

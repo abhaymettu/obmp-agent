@@ -26413,7 +26413,7 @@ function nodeTransport(o = {}) {
   return {
     open(url) {
       const WS = typeof WebSocket === "function" ? WebSocket : void 0;
-      if (!WS) return Promise.reject(new Error("this Node has no global WebSocket; obmp-agent needs Node 22 or newer"));
+      if (!WS) return Promise.reject(new Error("this Node has no global WebSocket; obmp-agent needs Node 24.22 or newer"));
       o.onSocket?.();
       return new Promise((resolve3, reject) => {
         const ws = new WS(url);

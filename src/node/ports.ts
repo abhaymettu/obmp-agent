@@ -1,6 +1,7 @@
 // Production Node ports for the core Engine (UNIFIED-SPEC 1.3): the mount folder as a DiskPort through the O_NOFOLLOW
 // jail, keys and engine state as 0600 files under OBMP_HOME, the relay over Node's global WebSocket and node:http(s).
-// No native modules: Node 22+ ships WebSocket and recursive fs.watch on macOS, Linux and Windows.
+// No native modules: Node ships WebSocket and recursive fs.watch on macOS, Linux and Windows. On Linux, recursive
+// fs.watch keeps reporting a file replaced by a rename only from Node 24.22 and 26.11 (package.json engines).
 import * as fs from "node:fs";
 import * as fsp from "node:fs/promises";
 import * as path from "node:path";
@@ -53,7 +54,7 @@ export function nodeTransport(o: { onSocket?: () => void } = {}): TransportPort 
   return {
     open(url: string): Promise<Socket> {
       const WS = typeof WebSocket === "function" ? WebSocket : undefined;
-      if (!WS) return Promise.reject(new Error("this Node has no global WebSocket; obmp-agent needs Node 22 or newer"));
+      if (!WS) return Promise.reject(new Error("this Node has no global WebSocket; obmp-agent needs Node 24.22 or newer"));
       o.onSocket?.();
       return new Promise((resolve, reject) => {
         const ws = new WS(url); ws.binaryType = "arraybuffer";

@@ -2,7 +2,7 @@
 #   docker run --rm -i -v ~/.obmp/agents/<alias>.key:/run/secrets/obmp_key:ro ghcr.io/abhaymettu/obmp-agent mcp
 # so `docker inspect` shows a path, never key text. Build from the repo root after `npm run bundle`:
 #   docker build -t obmp-agent .
-FROM node:22-alpine
+FROM node:24-alpine
 RUN addgroup -S obmp && adduser -S -G obmp -h /home/obmp obmp
 WORKDIR /app
 RUN npm init -y >/dev/null && npm install --omit=dev --no-audit --no-fund loro-crdt@1.19.1 && npm cache clean --force
